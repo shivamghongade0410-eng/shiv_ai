@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b14">
+<title>ShivAI — VFX Video Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#080a12;--panel:#111526;--panel2:#171d31;--line:#29304b;--muted:#9ba5c2;--text:#f5f6ff;--purple:#8c6cff;--cyan:#54d9f5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#21164a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}
+header{height:72px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100% - 1160px)/2));backdrop-filter:blur(14px);position:sticky;top:0;background:#080a12d9;z-index:2}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:.2px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--cyan));display:grid;place-items:center;color:#090b14;font-weight:900}
+.status{font-size:12px;color:#b7c0dc;border:1px solid var(--line);border-radius:30px;padding:7px 11px}
+main{max-width:1160px;margin:0 auto;padding:58px 22px 70px}.eyebrow{color:#b4a5ff;text-transform:uppercase;letter-spacing:2.4px;font-size:11px;font-weight:800}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-2px;margin:13px 0}h1 span{background:linear-gradient(90deg,#b39cff,#64e5f5);background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:650px;font-size:16px;margin-bottom:34px}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:20px}
+.panel{background:linear-gradient(155deg,#141a2d,#0e1220);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 60px #0005}
+.panel h2{font-size:17px;margin:0 0 18px}.tabs{display:flex;gap:8px;margin-bottom:20px}.tab{border:1px solid var(--line);border-radius:10px;background:#0b1020;color:#c1c9df;padding:10px 14px;cursor:pointer}.tab.active{background:#2b2250;border-color:#8c6cff;color:#fff}
+label{display:block;font-size:13px;color:#d9def0;margin:16px 0 8px}textarea,select,input[type=file]{width:100%;background:#090e1b;border:1px solid #303955;color:#f5f6ff;border-radius:12px;padding:13px;font:inherit}textarea{min-height:145px;resize:vertical}textarea:focus,select:focus{outline:2px solid #8c6cff66;border-color:#8c6cff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint{color:var(--muted);font-size:12px;margin-top:7px}
+button.primary{width:100%;border:0;border-radius:12px;padding:14px;margin-top:20px;background:linear-gradient(100deg,#8c6cff,#4dbfe9);color:#090b14;font-weight:850;font-size:15px;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.preview{min-height:330px;border:1px dashed #3c4669;border-radius:15px;background:radial-gradient(ellipse at 50% 30%,#29204a,#0b1020 70%);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;overflow:hidden}
+.preview img,.preview video{max-width:100%;max-height:360px;border-radius:10px}.placeholder .orb{width:76px;height:76px;border-radius:50%;margin:0 auto 15px;background:radial-gradient(circle at 35% 30%,#d7caff,#8c6cff 35%,#24204c 72%);box-shadow:0 0 55px #8c6cff77}
+.placeholder p{color:var(--muted);max-width:250px;margin:0 auto}.message{margin-top:15px;border-radius:12px;padding:12px;background:#191e32;color:#c6cde1;font-size:13px;display:none}.message.error{display:block;border:1px solid #75414e;color:#ffc5d0}.message.info{display:block;border:1px solid #3b4567}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}.feature{background:#0d1221;border:1px solid #252d47;border-radius:13px;padding:14px}.feature b{display:block;font-size:13px}.feature span{color:var(--muted);font-size:12px}
+footer{text-align:center;color:#7f89a7;font-size:12px;padding:0 20px 28px}
+@media(max-width:780px){main{padding-top:38px}.layout{grid-template-columns:1fr}.features{grid-template-columns:1fr}.status{display:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">S</div>ShivAI</div><div class="status" id="status">Checking studio…</div></header>
+<main>
+<div class="eyebrow">AI-powered VFX video studio</div>
+<h1>Turn imagination into<br><span>cinematic motion.</span></h1>
+<p class="sub">Create short visual concepts with text-to-video and image-to-video workflows. Describe your scene, choose a duration, and prepare your generation.</p>
+<div class="layout">
+<section class="panel">
+<h2>Create a video</h2>
+<div class="tabs"><button class="tab active" data-mode="text">✦ Text to Video</button><button class="tab" data-mode="image">▧ Image to Video</button></div>
+<form id="form">
+<label for="prompt">Describe your scene</label>
+<textarea id="prompt" name="prompt" maxlength="1800" placeholder="Example: A futuristic city at night, glowing neon towers, cinematic camera push-in, volumetric fog, realistic VFX, dramatic lighting…" required></textarea>
+<div class="hint">Tip: describe the subject, location, camera movement, lighting and visual style.</div>
+<div id="uploadWrap" hidden><label for="image">Upload a reference image</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"><div class="hint">Use an image you own or have permission to use. Maximum 10 MB.</div></div>
+<div class="row">
+<div><label for="duration">Duration</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div>
+<div><label for="style">Visual style</label><select id="style"><option>Cinematic VFX</option><option>Photorealistic</option><option>Fantasy</option><option>Sci-fi</option><option>Historical documentary</option></select></div>
+</div>
+<button class="primary" id="generate" type="submit">✧ Prepare video generation</button>
+<div id="message" class="message" role="status"></div>
+</form>
+</section>
+<aside class="panel">
+<h2>Preview workspace</h2>
+<div class="preview" id="preview"><div class="placeholder"><div class="orb"></div><b>Your video preview</b><p>Your generated clip will appear here after a video provider is connected.</p></div></div>
+<div class="features">
+<div class="feature"><b>5–10 sec</b><span>Short clips</span></div>
+<div class="feature"><b>VFX prompts</b><span>Creative control</span></div>
+<div class="feature"><b>Private keys</b><span>Server-side setup</span></div>
+</div>
+</aside>
+</div>
+</main>
+<footer>ShivAI V1 · Video generation requires a connected provider. Never put API keys in browser code.</footer>
+<script>
+let mode="text";
+const tabs=document.querySelectorAll(".tab"), uploadWrap=document.querySelector("#uploadWrap");
+tabs.forEach(t=>t.addEventListener("click",()=>{tabs.forEach(x=>x.classList.remove("active"));t.classList.add("active");mode=t.dataset.mode;uploadWrap.hidden=mode!=="image";}));
+const message=document.querySelector("#message"), button=document.querySelector("#generate");
+async function checkStatus(){try{const r=await fetch("/api/status");const d=await r.json();document.querySelector("#status").textContent=d.mode==="provider-configured"?"Provider settings detected":"Studio setup · API not connected";}catch{document.querySelector("#status").textContent="Local preview mode";}}
+checkStatus();
+document.querySelector("#form").addEventListener("submit",async e=>{
+ e.preventDefault(); message.className="message"; message.style.display="none"; button.disabled=true;button.textContent="Preparing…";
+ const data=new FormData();data.append("prompt",document.querySelector("#prompt").value);data.append("duration",document.querySelector("#duration").value);data.append("mode",mode);data.append("style",document.querySelector("#style").value);
+ const file=document.querySelector("#image").files[0];if(file)data.append("image",file);
+ try{const r=await fetch("/api/generate",{method:"POST",body:data});const d=await r.json();message.textContent=d.error||"Request completed.";message.className="message "+(r.ok?"info":"error");}
+ catch{message.textContent="Could not reach the ShivAI server. Check that the server is running.";message.className="message error";}
+ finally{button.disabled=false;button.textContent="✧ Prepare video generation";}
+});
+</script>
+</body>
+</html>
